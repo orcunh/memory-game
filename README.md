@@ -1,13 +1,50 @@
 ## Memory Game
 
-Demo: https://codesandbox.io/s/github/orcunh/memory-game/tree/master/
+Demo: https://stackblitz.com/github/orcunh/memory-game
 
-- React
-- Redux
-- Formik
-- i18next
-- Styled components
-- React router
+A flag matching game. Each game uses 8 random flags, and every flag is on two cards.
+The score is the number of card flips, so a lower score is better.
+
+### Tech stack
+
+- React 19
+- Redux Toolkit
+- React Router
+- i18next (English and Turkish)
+- styled-components
+- Formik and Yup
+- Vite, Vitest and ESLint
+
+### Getting started
+
+You need Node.js 22.22 or newer (see `.nvmrc`).
+
+```bash
+nvm use        # optional, if you use nvm
+npm install
+npm start      # opens the app on http://localhost:3000
+```
+
+### Scripts
+
+| Command           | What it does                        |
+| ----------------- | ----------------------------------- |
+| `npm start`       | Starts the dev server on port 3000. |
+| `npm run build`   | Builds the app into `dist/`.        |
+| `npm run preview` | Serves the built app from `dist/`.  |
+| `npm test`        | Runs the tests with Vitest.         |
+| `npm run lint`    | Checks the code with ESLint.        |
+
+### Project structure
+
+```
+public/flags/      Flag images (SVG). The list of flags is in src/utils/index.js.
+src/app/           Redux store and game state
+src/components/    Shared components. Each one has its own folder, for example Card/.
+src/locales/       Translations (en.json, tr.json)
+src/pages/         Login, Game, ScoreBoard and NotFound pages
+src/theme.js       Colors and other style values
+```
 
 ### Task details
 
@@ -16,9 +53,11 @@ Demo: https://codesandbox.io/s/github/orcunh/memory-game/tree/master/
 - Attention will be paid to details.<br />
 
 Requirements:<br />
+
 - Page 1 initial page with the game start button and ui.<br />
 - Page 2 game page (with card flip animation)<br />
 - The 3rd page will show the score and the game cycle will be refreshed by returning to the main menu with a button and resetting the game.<br />
 
 Extras:<br />
+
 - To start the game, select username on the first page and create your scoreboard using these procedures on the last page.<br />

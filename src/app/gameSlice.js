@@ -23,8 +23,11 @@ export const gameSlice = createSlice({
       state.cards = payload;
     },
     flipCard: (state, { payload }) => {
+      const index = state.cards?.findIndex((x) => x.id === payload.id) ?? -1;
+
+      if (index === -1) return;
+
       const newCards = [...state.cards];
-      const index = state.cards.findIndex((x) => x.id === payload.id);
       newCards[index] = payload;
 
       if (state.clickCount > 0) {
@@ -48,15 +51,8 @@ export const gameSlice = createSlice({
   },
 });
 
-export const {
-  setCards,
-  setUser,
-  removeUser,
-  flipCard,
-  setCount,
-  increaseCount,
-  resetGame,
-} = gameSlice.actions;
+export const { setCards, setUser, removeUser, flipCard, increaseCount, resetGame } =
+  gameSlice.actions;
 
 export const user = (state) => state.game.user;
 export const cardList = (state) => state.game.cards;
@@ -77,7 +73,7 @@ export const shuffleCards = () => (dispatch) => {
     for (const card of cards) {
       setTimeout(
         () => dispatch(flipCard({ ...card, isFlipped: false, isLocked: false })),
-        index++ * 50
+        index++ * 50,
       );
     }
   }, 3000);

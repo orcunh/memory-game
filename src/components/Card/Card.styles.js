@@ -1,13 +1,22 @@
 import styled from 'styled-components';
-import Flag from 'react-world-flags';
 
-const borderRadius = '5px';
+import { colors, radius } from '../../theme';
 
-export const StyledCardContainer = styled.div`
+export const StyledCardContainer = styled.button`
+  display: block;
   width: 200px;
   height: 120px;
+  padding: 0;
+  border: none;
+  background: none;
   perspective: 600px;
-  border-radius: ${borderRadius};
+  border-radius: ${radius};
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 3px solid ${colors.primary};
+    outline-offset: 3px;
+  }
 
   @media (max-width: 850px) {
     width: 160px;
@@ -29,12 +38,16 @@ export const StyledCard = styled.div`
   }
 `;
 
+// top and left are needed because the card is a <button>. A button centers its
+// content, so without them the <img> would start from the middle of the card.
 const side = {
   position: 'absolute',
+  top: 0,
+  left: 0,
   width: '100%',
   height: '100%',
   backfaceVisibility: 'hidden',
-  borderRadius: borderRadius,
+  borderRadius: radius,
   objectFit: 'cover',
 };
 
@@ -43,20 +56,20 @@ export const StyledFront = styled.div`
 
   background: linear-gradient(
     135deg,
-    #1fa5ff 25%,
-    #1053ff 25%,
-    #1053ff 50%,
-    #1fa5ff 50%,
-    #1fa5ff 75%,
-    #1053ff 75%,
-    #1053ff 100%
+    ${colors.cardPatternLight} 25%,
+    ${colors.cardPatternDark} 25%,
+    ${colors.cardPatternDark} 50%,
+    ${colors.cardPatternLight} 50%,
+    ${colors.cardPatternLight} 75%,
+    ${colors.cardPatternDark} 75%,
+    ${colors.cardPatternDark} 100%
   );
   background-size: 56px 56px;
-  border: 1px solid #1053ff;
+  border: 1px solid ${colors.cardPatternDark};
 `;
 
-export const StyledBack = styled(Flag)`
+export const StyledBack = styled.img`
   ${side}
-  border: 1px solid #ccc;
+  border: 1px solid ${colors.border};
   transform: rotateY(180deg);
 `;

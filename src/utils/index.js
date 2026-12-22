@@ -1,8 +1,37 @@
 export const CONSTANTS = { USER: 'USER', SCORE_BOARD: 'SCORE_BOARD' };
 
-const flags = ['tr', 'gb', 'us', 'fr', 'it', 'de', 'jp', 'ca'];
-// 'ie', 'es', 'cn'
-const cards = flags.concat(flags);
+const FLAG_POOL = [
+  'jp', // Japan
+  'ca', // Canada
+  'tr', // Turkey
+  'ch', // Switzerland
+  'cn', // China
+  'us', // United States
+  'gb', // United Kingdom
+  'de', // Germany
+  'fr', // France
+  'it', // Italy
+  'se', // Sweden
+  'ua', // Ukraine
+  'gr', // Greece
+  'ar', // Argentina
+  'br', // Brazil
+  'jm', // Jamaica
+  'in', // India
+];
+
+const FLAGS_PER_GAME = 8;
+
+const shuffle = (items) => {
+  const result = [...items];
+
+  for (let i = result.length - 1; i > 0; i--) {
+    const randomIndex = Math.floor(Math.random() * (i + 1));
+    [result[i], result[randomIndex]] = [result[randomIndex], result[i]];
+  }
+
+  return result;
+};
 
 export const uuidv4 = () => {
   return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
@@ -12,16 +41,22 @@ export const uuidv4 = () => {
   });
 };
 
+// Picks 8 random flags and creates two cards for each, in a random order.
 export const generateCards = () => {
-  const arr = cards.map((code) => ({
+  const flags = shuffle(FLAG_POOL).slice(0, FLAGS_PER_GAME);
+
+  const cards = [...flags, ...flags].map((code) => ({
     id: uuidv4(),
     code,
     isFlipped: true,
     isLocked: true,
   }));
 
-  return arr.sort(() => 0.5 - Math.random());
+  return shuffle(cards);
 };
+
+export const getCountryName = (code, language) =>
+  new Intl.DisplayNames([language], { type: 'region' }).of(code.toUpperCase());
 
 export const storage = {
   get: (key) => localStorage.getItem(key),
@@ -29,8 +64,18 @@ export const storage = {
   remove: (key) => localStorage.removeItem(key),
 };
 
+export const getScoreBoard = () => {
+  try {
+    const scores = JSON.parse(storage.get(CONSTANTS.SCORE_BOARD));
+
+    return Array.isArray(scores) ? scores.sort((a, b) => a.score - b.score) : [];
+  } catch {
+    return [];
+  }
+};
+
 export const addToScoreBoard = (user, score) => {
-  const db = JSON.parse(storage.get(CONSTANTS.SCORE_BOARD)) || [];
-  db.push({ user, score });
-  storage.set(CONSTANTS.SCORE_BOARD, JSON.stringify(db));
+  const scores = getScoreBoard();
+  scores.push({ user, score });
+  storage.set(CONSTANTS.SCORE_BOARD, JSON.stringify(scores));
 };

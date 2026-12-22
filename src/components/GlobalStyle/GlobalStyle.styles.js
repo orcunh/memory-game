@@ -1,0 +1,20 @@
+import { createGlobalStyle } from 'styled-components';
+
+import { colors } from '../../theme';
+
+export const StyledGlobalStyle = createGlobalStyle`
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Lato', 'Helvetica Neue', Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    line-height: 1.4285em;
+    color: ${colors.text};
+    background: #fff;
+  }
+`;

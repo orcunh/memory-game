@@ -1,6 +1,7 @@
 {
   "errors": {
     "minChar": "En az {{min}} karakter olmali",
+    "maxChar": "En fazla {{max}} karakter olmalı",
     "required": "Zorunlu"
   },
   "login": {
@@ -15,7 +16,9 @@
     "congratulations": "Tebrikler!",
     "successMessage": "Tum bayraklari eslestirdin.",
     "goScoreBoard": "Skor Tahtasina Git",
-    "scoreBoard": "Skor tahtasi"
+    "scoreBoard": "Skor tahtasi",
+    "language": "Dil",
+    "hiddenCard": "Kapalı kart"
   },
   "scoreBoard": {
     "title": "Hafiza Oyunu Skor Tahtasi",

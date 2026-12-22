@@ -1,6 +1,7 @@
 {
   "errors": {
     "minChar": "Must be min {{min}} characters or more",
+    "maxChar": "Must be at most {{max}} characters",
     "required": "Required"
   },
   "login": {
@@ -15,7 +16,9 @@
     "congratulations": "Congratulations!",
     "successMessage": "All flags are matched.",
     "goScoreBoard": "Go to Score Board",
-    "scoreBoard": "Score board"
+    "scoreBoard": "Score board",
+    "language": "Language",
+    "hiddenCard": "Hidden card"
   },
   "scoreBoard": {
     "title": "Memory Game Score Board",
