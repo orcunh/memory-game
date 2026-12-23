@@ -1,8 +1,20 @@
 import { createGlobalStyle } from 'styled-components';
 
-import { colors } from '../../theme';
+import { colors, lightVariables, darkVariables } from '../../theme';
 
 export const StyledGlobalStyle = createGlobalStyle`
+  :root {
+    color-scheme: light;
+    ${lightVariables}
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      ${darkVariables}
+    }
+  }
+
   *,
   *::before,
   *::after {
@@ -15,6 +27,6 @@ export const StyledGlobalStyle = createGlobalStyle`
     font-size: 14px;
     line-height: 1.4285em;
     color: ${colors.text};
-    background: #fff;
+    background: ${colors.background};
   }
 `;

@@ -4,6 +4,7 @@ Demo: https://stackblitz.com/github/orcunh/memory-game
 
 A flag matching game. Each game uses 8 random flags, and every flag is on two cards.
 The score is the number of card flips, so a lower score is better.
+The theme (light or dark) follows the browser setting.
 
 ### Tech stack
 
@@ -44,7 +45,7 @@ src/app/           Redux store and game logic (gameSlice.js)
 src/components/    Shared components. Each one has its own folder, for example Card/.
 src/locales/       Translations (en.json, tr.json)
 src/pages/         Login, Game, ScoreBoard and NotFound pages
-src/theme.js       Colors and other style values
+src/theme.js       Light and dark colors and other style values
 ```
 
 ### Task details

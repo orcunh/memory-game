@@ -14,5 +14,5 @@ export const StyledTitle = styled.h1`
   line-height: 1.2857em;
   text-align: center;
   overflow-wrap: anywhere;
-  color: ${colors.primary};
+  color: ${colors.title};
 `;

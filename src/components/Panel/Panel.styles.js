@@ -7,5 +7,5 @@ export const StyledPanel = styled.div`
   border: 1px solid ${colors.border};
   border-radius: ${radius};
   box-shadow: 0 1px 2px 0 ${colors.border};
-  background: #fff;
+  background: ${colors.surface};
 `;

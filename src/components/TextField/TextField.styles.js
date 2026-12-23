@@ -27,10 +27,11 @@ export const StyledInput = styled.input`
   font-family: inherit;
   font-size: 1rem;
   color: ${colors.text};
+  background: ${colors.background};
   outline: none;
 
   &:focus {
-    border-color: #85b7d9;
+    border-color: ${colors.focusBorder};
   }
 
   ${({ $hasError }) =>

@@ -10,7 +10,7 @@ export const StyledSelect = styled.select`
   font-family: inherit;
   font-size: 1rem;
   color: ${colors.text};
-  background: #fff;
+  background: ${colors.surface};
   cursor: pointer;
 
   @media (pointer: coarse) {

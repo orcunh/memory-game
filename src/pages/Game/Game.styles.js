@@ -4,9 +4,12 @@ import styled from 'styled-components';
 // If the header gets taller, make this bigger.
 const HEADER_HEIGHT = '200px';
 
+// On short screens the page scrolls instead of making the cards smaller.
+const MIN_GRID_WIDTH = '320px';
+
 // The widest grid whose 5:3 cards still fit in the height under the header.
 const widthForHeight = (unit) =>
-  `calc((100${unit} - ${HEADER_HEIGHT} - 3 * var(--gap)) * 5 / 3 + 3 * var(--gap))`;
+  `max(${MIN_GRID_WIDTH}, (100${unit} - ${HEADER_HEIGHT} - 3 * var(--gap)) * 5 / 3 + 3 * var(--gap))`;
 
 export const StyledGame = styled.div`
   display: flex;

@@ -23,7 +23,7 @@ export const StyledDialog = styled.div`
   width: 100%;
   max-width: 360px;
   border-radius: ${radius};
-  background: #fff;
+  background: ${colors.surface};
   overflow: hidden;
 
   &:focus {
