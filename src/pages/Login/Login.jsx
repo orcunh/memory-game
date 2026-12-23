@@ -7,7 +7,7 @@ import { setUser } from '../../app/gameSlice';
 import { Button, Panel, TextField, Title } from '../../components';
 
 import { StyledWrapper, StyledContent } from './Login.styles';
-import schema from './Login.scheme';
+import schema from './Login.schema';
 
 export const LoginPage = () => {
   const navigate = useNavigate();
@@ -15,13 +15,11 @@ export const LoginPage = () => {
   const dispatch = useDispatch();
 
   const formik = useFormik({
-    initialValues: {
-      name: '',
-    },
+    initialValues: { name: '' },
     validationSchema: schema,
     onSubmit: ({ name }) => {
       dispatch(setUser(name.trim()));
-      navigate('/');
+      navigate('/', { replace: true });
     },
   });
 
@@ -35,9 +33,7 @@ export const LoginPage = () => {
               id="name"
               label={t('login.placeholder')}
               placeholder={t('login.placeholder')}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              value={formik.values.name}
+              {...formik.getFieldProps('name')}
               error={formik.touched.name && formik.errors.name}
             />
 

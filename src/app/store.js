@@ -1,8 +1,9 @@
 import { configureStore } from '@reduxjs/toolkit';
-import gamereducer from './gameSlice';
+
+import gameReducer from './gameSlice';
 
 export default configureStore({
   reducer: {
-    game: gamereducer,
+    game: gameReducer,
   },
 });

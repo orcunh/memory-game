@@ -13,7 +13,7 @@ The score is the number of card flips, so a lower score is better.
 - i18next (English and Turkish)
 - styled-components
 - Formik and Yup
-- Vite, Vitest and ESLint
+- Vite, Vitest, ESLint and Prettier
 
 ### Getting started
 
@@ -34,12 +34,13 @@ npm start      # opens the app on http://localhost:3000
 | `npm run preview` | Serves the built app from `dist/`.  |
 | `npm test`        | Runs the tests with Vitest.         |
 | `npm run lint`    | Checks the code with ESLint.        |
+| `npm run format`  | Formats the code with Prettier.     |
 
 ### Project structure
 
 ```
 public/flags/      Flag images (SVG). The list of flags is in src/utils/index.js.
-src/app/           Redux store and game state
+src/app/           Redux store and game logic (gameSlice.js)
 src/components/    Shared components. Each one has its own folder, for example Card/.
 src/locales/       Translations (en.json, tr.json)
 src/pages/         Login, Game, ScoreBoard and NotFound pages

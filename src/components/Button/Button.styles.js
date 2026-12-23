@@ -15,9 +15,11 @@ const fontSizes = {
 };
 
 export const StyledButton = styled.button`
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: ${({ $fluid }) => ($fluid ? '100%' : 'auto')};
-  margin: 0 4px 0 0;
+  margin: 0;
   padding: 0.7857em 1.5em;
   border: none;
   border-radius: ${radius};
@@ -30,6 +32,11 @@ export const StyledButton = styled.button`
   cursor: pointer;
   background: ${({ $variant }) => variants[$variant].background};
   color: ${({ $variant }) => variants[$variant].color};
+
+  /* A finger needs a bigger target than a mouse. */
+  @media (pointer: coarse) {
+    min-height: 44px;
+  }
 
   &:hover,
   &:focus-visible {

@@ -14,6 +14,7 @@ export const StyledTable = styled.table`
   td {
     padding: 0.7857em;
     text-align: left;
+    overflow-wrap: anywhere;
     border-top: 1px solid ${colors.border};
   }
 

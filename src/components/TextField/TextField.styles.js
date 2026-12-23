@@ -25,7 +25,7 @@ export const StyledInput = styled.input`
   border: 1px solid ${colors.border};
   border-radius: ${radius};
   font-family: inherit;
-  font-size: 1em;
+  font-size: 1rem;
   color: ${colors.text};
   outline: none;
 

@@ -1,11 +1,11 @@
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
 import { colors, radius } from '../../theme';
 
 export const StyledCardContainer = styled.button`
   display: block;
-  width: 200px;
-  height: 120px;
+  width: 100%;
+  aspect-ratio: 5 / 3;
   padding: 0;
   border: none;
   background: none;
@@ -16,11 +16,6 @@ export const StyledCardContainer = styled.button`
   &:focus-visible {
     outline: 3px solid ${colors.primary};
     outline-offset: 3px;
-  }
-
-  @media (max-width: 850px) {
-    width: 160px;
-    height: 100px;
   }
 `;
 
@@ -38,18 +33,17 @@ export const StyledCard = styled.div`
   }
 `;
 
-// top and left are needed because the card is a <button>. A button centers its
-// content, so without them the <img> would start from the middle of the card.
-const side = {
-  position: 'absolute',
-  top: 0,
-  left: 0,
-  width: '100%',
-  height: '100%',
-  backfaceVisibility: 'hidden',
-  borderRadius: radius,
-  objectFit: 'cover',
-};
+// top and left: a <button> centers its content, so the <img> would start in the middle.
+const side = css`
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: ${radius};
+  object-fit: cover;
+`;
 
 export const StyledFront = styled.div`
   ${side}

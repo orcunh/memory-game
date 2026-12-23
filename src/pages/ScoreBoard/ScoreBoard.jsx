@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
@@ -9,7 +8,7 @@ import { StyledWrapper, StyledButtons, StyledEmptyCell } from './ScoreBoard.styl
 
 export const ScoreBoardPage = () => {
   const { t } = useTranslation();
-  const [scores] = useState(getScoreBoard);
+  const scores = getScoreBoard();
 
   return (
     <StyledWrapper>

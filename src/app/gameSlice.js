@@ -35,7 +35,6 @@ export const gameSlice = createSlice({
         if (index === -1) {
           // all flags are matched
           state.isCompleted = true;
-          addToScoreBoard(state.user, state.clickCount);
         }
       }
 
@@ -59,24 +58,29 @@ export const cardList = (state) => state.game.cards;
 export const clickCount = (state) => state.game.clickCount;
 export const isCompleted = (state) => state.game.isCompleted;
 
-let timer = null;
+let timers = [];
 
 export const shuffleCards = () => (dispatch) => {
+  timers.forEach((timer) => clearTimeout(timer));
+
   const cards = generateCards();
   dispatch(setCards(cards));
   dispatch(resetGame());
 
-  if (timer) clearTimeout(timer);
+  timers = cards.map((card, index) =>
+    setTimeout(
+      () => dispatch(flipCard({ ...card, isFlipped: false, isLocked: false })),
+      3000 + index * 50
+    )
+  );
+};
 
-  timer = setTimeout(() => {
-    let index = 0;
-    for (const card of cards) {
-      setTimeout(
-        () => dispatch(flipCard({ ...card, isFlipped: false, isLocked: false })),
-        index++ * 50,
-      );
-    }
-  }, 3000);
+export const lockCards = (firstCard, secondCard) => (dispatch, getState) => {
+  dispatch(flipCard({ ...firstCard, isFlipped: true, isLocked: true }));
+  dispatch(flipCard({ ...secondCard, isFlipped: true, isLocked: true }));
+
+  const { user, clickCount, isCompleted } = getState().game;
+  if (isCompleted) addToScoreBoard(user, clickCount);
 };
 
 export default gameSlice.reducer;

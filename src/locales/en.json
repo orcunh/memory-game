@@ -1,6 +1,6 @@
 {
   "errors": {
-    "minChar": "Must be min {{min}} characters or more",
+    "minChar": "Must be at least {{min}} characters",
     "maxChar": "Must be at most {{max}} characters",
     "required": "Required"
   },
@@ -10,7 +10,7 @@
     "button": "Start Game"
   },
   "game": {
-    "welcome": "Hi {{user}},\n match the flags.",
+    "welcome": "Hi {{user}}, match the flags.",
     "changeUser": "Change user",
     "shuffleCards": "Restart",
     "congratulations": "Congratulations!",

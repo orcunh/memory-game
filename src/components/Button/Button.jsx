@@ -10,12 +10,12 @@ export const Button = ({
   size = 'medium',
   fluid = false,
   as,
-  type,
+  type = 'button',
   ...props
 }) => (
   <StyledButton
     as={as}
-    type={as ? type : type ?? 'button'}
+    type={as ? undefined : type}
     $variant={variant}
     $size={size}
     $fluid={fluid}

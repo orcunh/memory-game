@@ -5,11 +5,9 @@ import { user } from './app/gameSlice';
 import { LoginPage, GamePage, ScoreBoardPage, NotFoundPage } from './pages';
 
 const PrivateRoute = ({ children }) => {
-  const auth = useSelector(user);
+  const userName = useSelector(user);
 
-  if (!auth) return <Navigate to="/login" replace />;
-
-  return children;
+  return userName ? children : <Navigate to="/login" replace />;
 };
 
 const App = () => {

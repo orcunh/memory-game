@@ -1,36 +1,46 @@
 import styled from 'styled-components';
 
-const spacer = '16px';
+// About the height of the title, buttons, language select and page padding.
+// If the header gets taller, make this bigger.
+const HEADER_HEIGHT = '200px';
+
+// The widest grid whose 5:3 cards still fit in the height under the header.
+const widthForHeight = (unit) =>
+  `calc((100${unit} - ${HEADER_HEIGHT} - 3 * var(--gap)) * 5 / 3 + 3 * var(--gap))`;
 
 export const StyledGame = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0;
-`;
-
-export const StyledGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(4, auto);
-  grid-template-rows: repeat(4, 1fr);
-  grid-gap: ${spacer};
-  margin: 8px;
-
-  @media (max-width: 610px) {
-    grid-template-columns: repeat(2, 1fr);
-    grid-gap: 6px;
-    margin: 8px 0;
-  }
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 16px 8px;
 `;
 
 export const StyledWrapper = styled.div`
-  padding-top: 100px;
-  @media (max-width: 610px) {
-    padding-top: 20px;
+  width: 100%;
+  max-width: 848px;
+`;
+
+export const StyledGrid = styled.div`
+  --gap: 8px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap);
+  /* dvh leaves out the browser bars on phones. Old browsers skip it and use vh. */
+  width: min(100%, ${widthForHeight('vh')});
+  width: min(100%, ${widthForHeight('dvh')});
+  margin: 0 auto;
+
+  @media (min-width: 700px) {
+    --gap: 16px;
   }
 `;
 
-export const StyledButtons = styled.div`
-  text-align: center;
-  margin-bottom: ${spacer};
+export const StyledRow = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
 `;

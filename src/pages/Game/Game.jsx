@@ -10,17 +10,18 @@ import {
   cardList,
   shuffleCards,
   flipCard,
+  lockCards,
   increaseCount,
   isCompleted,
   resetGame,
 } from '../../app/gameSlice';
 import { getCountryName } from '../../utils';
 
-import { StyledGame, StyledGrid, StyledWrapper, StyledButtons } from './Game.styles';
+import { StyledGame, StyledGrid, StyledWrapper, StyledRow } from './Game.styles';
 
 const langOptions = [
-  { key: 'tr', value: 'tr', text: 'Turkce' },
-  { key: 'en', value: 'en', text: 'English' },
+  { value: 'tr', text: 'Türkçe' },
+  { value: 'en', text: 'English' },
 ];
 
 export const GamePage = () => {
@@ -58,8 +59,7 @@ export const GamePage = () => {
 
     if (firstCard.code === card.code) {
       // flags match, so both cards stay face up
-      dispatch(flipCard({ ...firstCard, isFlipped: true, isLocked: true }));
-      dispatch(flipCard({ ...card, isFlipped: true, isLocked: true }));
+      dispatch(lockCards(firstCard, card));
       setFlippedCards([]);
       return;
     }
@@ -93,12 +93,15 @@ export const GamePage = () => {
     (event) => {
       i18n.changeLanguage(event.target.value);
     },
-    [i18n],
+    [i18n]
   );
+
+  // resolvedLanguage is empty in i18next's test mode (?lng=cimode).
+  const language = i18n.resolvedLanguage ?? 'en';
 
   // Screen readers read the country name only when the card is face up.
   const getCardLabel = (card) =>
-    card.isFlipped ? getCountryName(card.code, i18n.language) : t('game.hiddenCard');
+    card.isFlipped ? getCountryName(card.code, language) : t('game.hiddenCard');
 
   if (!cards) return null;
 
@@ -106,7 +109,7 @@ export const GamePage = () => {
     <StyledGame>
       <StyledWrapper inert={allFlagsMatched}>
         <Title size="medium">{t('game.welcome', { user: userName })}</Title>
-        <StyledButtons>
+        <StyledRow>
           <Button onClick={handleChangeUser} size="mini">
             {t('game.changeUser')}
           </Button>
@@ -116,15 +119,15 @@ export const GamePage = () => {
           <Button as={Link} to="/score-board" size="mini">
             {t('game.scoreBoard')}
           </Button>
-        </StyledButtons>
-        <StyledButtons>
+        </StyledRow>
+        <StyledRow>
           <Select
             label={t('game.language')}
             options={langOptions}
             onChange={handleLangChange}
-            defaultValue={i18n.language.substring(0, 2)}
+            value={language}
           />
-        </StyledButtons>
+        </StyledRow>
         <StyledGrid>
           {cards.map((card) => (
             <Card

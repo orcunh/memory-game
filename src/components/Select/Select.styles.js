@@ -8,8 +8,12 @@ export const StyledSelect = styled.select`
   border: 1px solid ${colors.border};
   border-radius: ${radius};
   font-family: inherit;
-  font-size: 0.8571em;
+  font-size: 1rem;
   color: ${colors.text};
   background: #fff;
   cursor: pointer;
+
+  @media (pointer: coarse) {
+    min-height: 44px;
+  }
 `;
